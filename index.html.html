@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalculaPAU · Calcula la teva nota d'accés a la universitat</title>
+<meta name="description" content="Calcula gratis la nota d'accés i la nota d'admissió de la PAU a Catalunya en 30 segons. Descobreix quina nota necessites per arribar a la nota de tall.">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --text:#1b1f2a; --muted:#5b6376; --line:#dfe3ee;
+  --brand:#4f46e5; --brand-ink:#ffffff; --ok:#0f8a4b; --bad:#c62828; --soft:#eef0ff;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10131c; --card:#181c28; --text:#eceff7; --muted:#a3abc0; --line:#2a3043; --brand:#8b84ff; --brand-ink:#10131c; --ok:#4ade80; --bad:#ff7a7a; --soft:#222745;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:1.6rem;line-height:1.2;margin:8px 0 6px}
+header p{margin:0 0 18px;color:var(--muted)}
+.logo{font-weight:800;color:var(--brand);letter-spacing:.2px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:12px 10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.92rem;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.go{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.result{margin-top:14px;padding:16px;border-radius:14px;background:var(--soft);display:none}
+.result.show{display:block}
+.big{font-size:2.2rem;font-weight:800;line-height:1.1}
+.big small{font-size:1rem;font-weight:600;color:var(--muted)}
+.ok{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.result ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.err{color:var(--bad);font-weight:600;margin-top:10px;display:none}
+.err.show{display:block}
+section.info h2{font-size:1.15rem;margin:22px 0 6px}
+section.info p,section.info li{color:var(--muted)}
+code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.92em;color:var(--text)}
+footer{margin-top:26px;font-size:.85rem;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">CalculaPAU</div>
+  <h1>Calcula la teva nota d'accés a la universitat en 30 segons</h1>
+  <p>Gratis i sense registrar-te. Per a la PAU a Catalunya.</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Calcular la meva nota</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2">Quina nota necessito?</button>
+</div>
+
+<!-- PANELL 1 -->
+<div id="p1" role="tabpanel" aria-labelledby="t1">
+  <div class="card">
+    <h2>1. Batxillerat</h2>
+    <p class="hint">Nota mitjana del batxillerat (entre 5 i 10).</p>
+    <label for="nmb">Nota mitjana de batxillerat</label>
+    <input id="nmb" inputmode="decimal" placeholder="Ex.: 7,8" autocomplete="off">
+  </div>
+
+  <div class="card">
+    <h2>2. Fase d'accés (obligatòria)</h2>
+    <p class="hint">Les notes dels 5 exàmens. Fem la mitjana per tu.</p>
+    <div class="row">
+      <div><label for="e1">Llengua catalana</label><input id="e1" class="exam" inputmode="decimal" placeholder="0–10" autocomplete="off"></div>
+      <div><label for="e2">Llengua castellana</label><input id="e2" class="exam" inputmode="decimal" placeholder="0–10" autocomplete="off"></div>
+      <div><label for="e3">Llengua estrangera</label><input id="e3" class="exam" inputmode="decimal" placeholder="0–10" autocomplete="off"></div>
+      <div><label for="e4">Història / Hist. Filosofia</label><input id="e4" class="exam" inputmode="decimal" placeholder="0–10" autocomplete="off"></div>
+    </div>
+    <label for="e5">Matèria obligatòria de modalitat</label>
+    <div class="sub">
+      <input id="e5" class="exam" inputmode="decimal" placeholder="0–10" autocomplete="off">
+      <select id="w5" aria-label="Ponderació de la matèria de modalitat">
+        <option value="0">Pondera 0</option><option value="0.1">Pondera 0,1</option><option value="0.2">Pondera 0,2</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Fase d'admissió (opcional)</h2>
+    <p class="hint">Fins a 3 matèries. Per a cada una, tria la ponderació que té per al grau que vols (consulta la taula oficial de ponderacions). Només compten les dues que més sumen, i només si tens un 5 o més.</p>
+    <div id="opts"></div>
+  </div>
+
+  <button class="go" id="calc">Calcular</button>
+  <div class="err" id="err1" role="alert"></div>
+  <div class="result" id="res1" aria-live="polite"></div>
+</div>
+
+<!-- PANELL 2 -->
+<div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+  <div class="card">
+    <h2>Quina nota necessito a la PAU?</h2>
+    <p class="hint">Posa la nota de tall del grau que vols i et diem quina mitjana necessites a la fase d'accés.</p>
+    <label for="nmb2">Nota mitjana de batxillerat</label>
+    <input id="nmb2" inputmode="decimal" placeholder="Ex.: 8,2" autocomplete="off">
+    <label for="cut">Nota de tall del grau (sobre 14)</label>
+    <input id="cut" inputmode="decimal" placeholder="Ex.: 10,5" autocomplete="off">
+    <label for="bonus">Punts que esperes de la fase d'admissió (0 a 4)</label>
+    <input id="bonus" inputmode="decimal" placeholder="0" autocomplete="off">
+  </div>
+  <button class="go" id="calc2">Calcular</button>
+  <div class="err" id="err2" role="alert"></div>
+  <div class="result" id="res2" aria-live="polite"></div>
+</div>
+
+<section class="info">
+  <h2>Com es calcula la nota d'accés a la universitat?</h2>
+  <p>Si vens de batxillerat, la <strong>nota d'accés</strong> és el 60% de la nota mitjana del batxillerat més el 40% de la nota de la fase d'accés de la PAU (la mitjana dels 5 exàmens):</p>
+  <p><code>Nota d'accés = 0,6 × batxillerat + 0,4 × fase d'accés</code></p>
+  <p>Cal tenir un 5 o més a la nota d'accés, i un 4 o més a la mitjana de la fase d'accés, per aprovar la PAU.</p>
+  <h2>I la nota d'admissió (fins a 14)?</h2>
+  <p>La fase d'admissió és voluntària. Hi pots afegir fins a 4 punts extra amb dues matèries ponderades per 0,1 o 0,2 segons el grau:</p>
+  <p><code>Nota d'admissió = nota d'accés + a × M1 + b × M2</code></p>
+  <p>M1 i M2 són les dues matèries que més sumen per al grau (la matèria de modalitat de la fase d'accés també compta). Cada matèria ha de tenir un 5 o més.</p>
+</section>
+
+<footer>
+  Eina orientativa, no oficial. Les ponderacions canvien segons el grau i la universitat: confirma-les a la taula oficial de ponderacions i les notes de tall a la web de Universitats de la Generalitat de Catalunya.
+</footer>
+</div>
+
+<script>
+/* ===== Lògica de càlcul (funcions pures) ===== */
+function num(v){
+  if (v === null || v === undefined) return NaN;
+  var s = String(v).trim().replace(',', '.');
+  if (s === '') return NaN;
+  return Number(s);
+}
+function r3(x){ return Math.round((x + 1e-9) * 1000) / 1000; }
+function fmt(x){ return r3(x).toFixed(3).replace('.', ','); }
+function notaAcces(nmb, exams){
+  var qfg = exams.reduce(function(a,b){return a+b;},0) / exams.length;
+  return { qfg: r3(qfg), na: r3(0.6*nmb + 0.4*qfg) };
+}
+/* subjects: [{nom, nota, pond}] -> escull les 2 que més sumen (nota >= 5) */
+function bonus(subjects){
+  var c = subjects.filter(function(s){ return s.nota >= 5 && s.pond > 0; })
+    .map(function(s){ return { nom: s.nom, nota: s.nota, pond: s.pond, punts: s.nota * s.pond }; })
+    .sort(function(a,b){ return b.punts - a.punts; })
+    .slice(0, 2);
+  var total = c.reduce(function(a,s){ return a + s.punts; }, 0);
+  return { total: r3(total), usades: c };
+}
+function notaNecessaria(nmb, cut, bon){
+  var needed = (cut - bon - 0.6*nmb) / 0.4;
+  var minPass = (5 - 0.6*nmb) / 0.4;
+  var req = Math.max(needed, 4, minPass);
+  return { needed: r3(needed), required: r3(req) };
+}
+
+/* ===== Interfície ===== */
+if (typeof document !== 'undefined' && document.getElementById) {
+  var $ = function(id){ return document.getElementById(id); };
+
+  // Files de matèries optatives
+  var optsHTML = '';
+  for (var i = 1; i <= 3; i++) {
+    optsHTML += '<label for="on'+i+'">Matèria '+i+'</label>' +
+      '<div class="sub"><input id="on'+i+'" inputmode="decimal" placeholder="Nota (0–10)" autocomplete="off">' +
+      '<select id="ow'+i+'" aria-label="Ponderació matèria '+i+'">' +
+      '<option value="0">Pondera 0</option><option value="0.1">Pondera 0,1</option><option value="0.2">Pondera 0,2</option>' +
+      '</select></div>';
+  }
+  $('opts').innerHTML = optsHTML;
+
+  // Pestanyes
+  function tab(n){
+    $('p1').hidden = n !== 1; $('p2').hidden = n !== 2;
+    $('t1').setAttribute('aria-selected', n === 1);
+    $('t2').setAttribute('aria-selected', n === 2);
+  }
+  $('t1').onclick = function(){ tab(1); };
+  $('t2').onclick = function(){ tab(2); };
+
+  function showErr(id, msg){ var e = $(id); e.textContent = msg; e.classList.add('show'); }
+  function clearErr(id){ $(id).classList.remove('show'); }
+  function inRange(x, lo, hi){ return !isNaN(x) && x >= lo && x <= hi; }
+
+  $('calc').onclick = function(){
+    clearErr('err1'); $('res1').classList.remove('show');
+    var nmb = num($('nmb').value);
+    if (!inRange(nmb, 0, 10)) return showErr('err1', 'Escriu una nota mitjana de batxillerat entre 0 i 10.');
+    var exams = [];
+    for (var i = 1; i <= 5; i++) {
+      var v = num($('e'+i).value);
+      if (!inRange(v, 0, 10)) return showErr('err1', 'Escriu les 5 notes de la fase d\u2019accés (entre 0 i 10).');
+      exams.push(v);
+    }
+    var r = notaAcces(nmb, exams);
+    var subs = [{ nom: 'Matèria de modalitat (fase d\u2019accés)', nota: exams[4], pond: Number($('w5').value) }];
+    for (var j = 1; j <= 3; j++) {
+      var raw = $('on'+j).value;
+      if (String(raw).trim() === '') continue;
+      var n = num(raw);
+      if (!inRange(n, 0, 10)) return showErr('err1', 'Revisa la nota de la matèria '+j+' (entre 0 i 10).');
+      subs.push({ nom: 'Matèria '+j, nota: n, pond: Number($('ow'+j).value) });
+    }
+    var b = bonus(subs);
+    var adm = r3(r.na + b.total);
+    var aprova = r.qfg >= 4 && r.na >= 5;
+    var html = '<div class="big">' + fmt(adm) + ' <small>/ 14 · nota d\u2019admissió</small></div>' +
+      '<p style="margin:8px 0 0">Nota d\u2019accés: <strong>' + fmt(r.na) + '</strong> / 10 · ' +
+      (aprova ? '<span class="ok">PAU superada</span>' : '<span class="bad">PAU no superada</span>') + '</p><ul>' +
+      '<li>Mitjana de la fase d\u2019accés: ' + fmt(r.qfg) + (r.qfg < 4 ? ' (cal un 4 com a mínim)' : '') + '</li>';
+    if (r.na < 5) html += '<li>La nota d\u2019accés ha de ser com a mínim un 5.</li>';
+    if (b.usades.length) {
+      b.usades.forEach(function(s){ html += '<li>' + s.nom + ': ' + fmt(s.nota) + ' × ' + String(s.pond).replace('.', ',') + ' = +' + fmt(s.punts) + '</li>'; });
+    } else {
+      html += '<li>Cap matèria suma punts extra (cal un 5 o més i una ponderació superior a 0).</li>';
+    }
+    html += '</ul>';
+    var res = $('res1'); res.innerHTML = html; res.classList.add('show');
+    res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  $('calc2').onclick = function(){
+    clearErr('err2'); $('res2').classList.remove('show');
+    var nmb = num($('nmb2').value), cut = num($('cut').value);
+    var bon = String($('bonus').value).trim() === '' ? 0 : num($('bonus').value);
+    if (!inRange(nmb, 0, 10)) return showErr('err2', 'Escriu una nota mitjana de batxillerat entre 0 i 10.');
+    if (!inRange(cut, 5, 14)) return showErr('err2', 'La nota de tall ha d\u2019estar entre 5 i 14.');
+    if (!inRange(bon, 0, 4)) return showErr('err2', 'Els punts de la fase d\u2019admissió han d\u2019estar entre 0 i 4.');
+    var n = notaNecessaria(nmb, cut, bon);
+    var html;
+    if (n.required > 10) {
+      html = '<div class="big bad">No arribes</div><p style="margin:8px 0 0">Amb aquesta nota de batxillerat i ' + fmt(bon).replace(/,?0+$/, '') + ' punts de fase d\u2019admissió, necessitaries més d\u2019un 10 a la fase d\u2019accés. Prova d\u2019apujar els punts de la fase d\u2019admissió (fins a 4).</p>';
+    } else {
+      html = '<div class="big">' + fmt(n.required) + ' <small>de mitjana a la fase d\u2019accés</small></div>' +
+        '<p style="margin:8px 0 0">Això és la mitjana dels 5 exàmens que necessites per arribar a un ' + fmt(cut) + '.</p>';
+      if (n.required > n.needed) html += '<ul><li>Recorda: per aprovar la PAU cal un 4 de mitjana a la fase d\u2019accés i un 5 de nota d\u2019accés.</li></ul>';
+    }
+    var res = $('res2'); res.innerHTML = html; res.classList.add('show');
+    res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+}
+</script>
+</body>
+</html>
