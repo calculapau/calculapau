@@ -43,6 +43,11 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--brand);out
 .err.show{display:block}
 section.info h2{font-size:1.15rem;margin:22px 0 6px}
 section.info p,section.info li{color:var(--muted)}
+details.how{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+details.how summary{cursor:pointer;font-weight:600}
+details.how ol{margin:10px 0 6px;padding-left:20px;color:var(--muted);font-size:.92rem}
+details.how p{margin:6px 0 0;color:var(--muted);font-size:.88rem}
+details.how a{color:var(--brand);font-weight:600}
 code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.92em;color:var(--text)}
 footer{margin-top:26px;font-size:.85rem;color:var(--muted)}
 [hidden]{display:none!important}
@@ -92,6 +97,16 @@ footer{margin-top:26px;font-size:.85rem;color:var(--muted)}
     <h2>3. Fase d'admissió (opcional)</h2>
     <p class="hint">Fins a 3 matèries. Per a cada una, tria la ponderació que té per al grau que vols (consulta la taula oficial de ponderacions). Només compten les dues que més sumen, i només si tens un 5 o més.</p>
     <div id="opts"></div>
+    <details class="how">
+      <summary>On trobo les ponderacions del meu grau?</summary>
+      <ol>
+        <li>Obre la <a href="https://www.upc.edu/ca/graus/acces-i-admissio/ponderacions" target="_blank" rel="noopener">taula oficial de ponderacions</a> (un PDF amb tots els graus de Catalunya).</li>
+        <li>Busca el teu grau amb el cercador del PDF.</li>
+        <li>A la fila del grau, els números 0,1 o 0,2 indiquen quines matèries ponderen. Mira a la capçalera de la columna quina matèria és. Si una matèria no té número, pondera 0.</li>
+        <li>Torna aquí i tria la ponderació de cada matèria que has fet.</li>
+      </ol>
+      <p>Les ponderacions poden canviar cada any: fes servir la taula de l'any en què faràs la PAU.</p>
+    </details>
   </div>
 
   <button class="go" id="calc">Calcular</button>
